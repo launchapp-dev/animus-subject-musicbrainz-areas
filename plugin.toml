@@ -1,0 +1,74 @@
+schema = "animus.plugin.v1"
+name = "animus-subject-musicbrainz-areas"
+version = "0.1.0"
+plugin_kind = "subject_backend"
+description = "MusicBrainz area search subject backend plugin for Animus"
+protocol = "stdio"
+
+[binary]
+default = "animus-subject-musicbrainz-areas"
+
+[capabilities]
+streaming = false
+progress = false
+cancellation = false
+methods = [
+  "subject/list",
+  "subject/get",
+  "subject/schema",
+  "musicbrainz.area/list",
+  "musicbrainz.area/get",
+  "musicbrainz.area/schema",
+  "health/check",
+]
+subject_kinds = ["musicbrainz.area"]
+
+[[env]]
+key = "MUSICBRAINZ_AREA_QUERY"
+description = "Optional MusicBrainz Lucene area query. Defaults to area:Nantes."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_AREA_TYPE"
+description = "Optional MusicBrainz area type filter appended to the area query, such as City."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_AREA_ISO"
+description = "Optional ISO 3166 code filter appended to the area query."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_AREA_TAG"
+description = "Optional tag filter appended to the area query."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_AREA_BEGIN"
+description = "Optional area begin date filter appended to the area query."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_AREA_END"
+description = "Optional area end date filter appended to the area query."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_USER_AGENT"
+description = "Optional meaningful MusicBrainz User-Agent with app and contact information."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_API_URL"
+description = "Optional MusicBrainz API base URL. Defaults to https://musicbrainz.org/ws/2."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_AREA_LOCAL_QUERY"
+description = "Optional local text query applied to areas after fetch."
+required = false
+
+[[env]]
+key = "MUSICBRAINZ_AREA_LIMIT"
+description = "Optional maximum area count from 1 to 100. Defaults to 25."
+required = false
